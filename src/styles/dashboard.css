@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #4F46E5;
+  --primary-dark: #4338CA;
+  --accent: #8B5CF6;
+  --gold: #F59E0B;
+  --surface-bg: #F5F6FA;
+  --card-bg: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #E7E9F0;
+  color: #111827;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.55);
+}
+
+/* Hero Fluted Glass Banner */
+.hero-banner {
+  position: relative;
+  background-color: #141132;
+  overflow: visible;
+}
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  pointer-events: none;
+}
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.15) contrast(1.06);
+  transform: scale(1.02);
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(15, 13, 42, 0.78) 0%,
+    rgba(30, 27, 75, 0.42) 48%,
+    rgba(15, 13, 42, 0.65) 100%
+  );
+}
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(to top, rgba(11, 10, 28, 0.72), transparent);
+}
+
+/* Active Hero Tab Seamless Connector */
+.hero-tab {
+  position: relative;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-tab.active {
+  background-color: #F5F6FA;
+  color: #111827;
+  font-weight: 600;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+}
+.hero-tab:not(.active) {
+  color: rgba(255, 255, 255, 0.82);
+}
+.hero-tab:not(.active):hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Frosted Glass Controls */
+.glass-pill {
+  background: rgba(15, 15, 30, 0.46);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.glass-icon-btn {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+/* KPI Card Elevation & Hover */
+.dash-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+}
+.dash-card:hover {
+  border-color: rgba(79, 70, 229, 0.22);
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.07);
+}
+
+/* Hatched Projected Bar Segment (1:1 clone of screenshot MRR bar) */
+.hatched-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(79, 70, 229, 0.24),
+    rgba(79, 70, 229, 0.24) 4px,
+    rgba(224, 231, 255, 0.55) 4px,
+    rgba(224, 231, 255, 0.55) 8px
+  );
+}
+
+/* Staggered Entrance Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-in {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-1 { animation-delay: 0.04s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.16s; }
+.stagger-4 { animation-delay: 0.22s; }
+
+/* Modal & Drawer Transitions */
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-pop {
+  animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.drawer-slide {
+  animation: slideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Tooltip */
+.has-tooltip {
+  position: relative;
+}
+.has-tooltip .tooltip-box {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: all 0.16s ease;
+}
+.has-tooltip:hover .tooltip-box {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Table row hover */
+.table-row-interactive {
+  transition: background-color 0.15s ease;
+}
+.table-row-interactive:hover {
+  background-color: #F8F9FE;
+}
+
+@media (max-width: 640px) {
+  .hero-bg-layer {
+    border-radius: 0;
+  }
+}

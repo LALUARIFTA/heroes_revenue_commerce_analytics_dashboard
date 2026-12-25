@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes — Revenue & Commerce Analytics Dashboard</title>
+  <meta name="description" content="Dashboard pendapatan dan penjualan e-commerce dengan grafik dan data demo interaktif." />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <script type="module" src="/src/dashboard.js"></script>
+</head>
+<body class="min-h-screen sm:p-4 md:p-6">
+
+  <!-- Main Outer Application Frame (1:1 Rounded Dashboard Container) -->
+  <div id="appShell" class="max-w-[1360px] mx-auto bg-[#F5F6FA] sm:rounded-[24px] shadow-[0_24px_64px_rgba(15,23,42,0.12)] min-h-[calc(100vh-3rem)] flex flex-col relative">
+
+    <!-- ==================== HERO TOPBAR & NAVIGATION ==================== -->
+    <header class="hero-banner sticky top-0 z-30 sm:rounded-t-[24px]">
+      <!-- Background Fluted Glass Image Layer -->
+      <div class="hero-bg-layer">
+        <img
+          src="/images/hero.jpg"
+          alt=""
+          class="hero-bg-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="hero-scrim"></div>
+        <div class="hero-bottom-fade"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 px-5 sm:px-7 pt-5 sm:pt-6 pb-0">
+        <!-- Top Row: Greeting + Right Action Icons -->
+        <div class="flex items-start justify-between gap-4">
+          <!-- Left: Date, Greeting, Brand, Status Pills -->
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 text-[12px] text-white/80 font-normal tracking-wide mb-1.5">
+              <span id="headerDate">Friday, December 25, 2026</span>
+              <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-amberx-400"></span>
+              <span class="hidden sm:inline-block text-white/65" id="headerBreadcrumb">Overview</span>
+            </div>
+
+            <div class="leading-[1.12]">
+              <h1 class="text-[26px] sm:text-[34px] font-light text-white tracking-tight">
+                Good Morning
+              </h1>
+              <div class="flex items-center gap-2.5 mt-0.5">
+                <!-- Custom Sharp SVG Logo for Heroes -->
+                <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 drop-shadow-md" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Heroes Logo">
+                  <rect width="36" height="36" rx="10" fill="url(#heroesLogoGrad)"/>
+                  <path d="M11 10.5H15.2V16.2H20.8V10.5H25V25.5H20.8V19.8H15.2V25.5H11V10.5Z" fill="#FFFFFF"/>
+                  <circle cx="26.5" cy="9.5" r="3" fill="#F59E0B"/>
+                  <defs>
+                    <linearGradient id="heroesLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#4F46E5"/>
+                      <stop offset="1" stop-color="#8B5CF6"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span id="brandTitleText" class="text-[26px] sm:text-[34px] font-bold italic text-white tracking-tight">
+                  Heroes
+                </span>
+              </div>
+            </div>
+
+            <!-- Two Frosted Metric Pills (Exact 1:1 Position) -->
+            <div class="flex flex-wrap items-center gap-2 mt-4 mb-4">
+              <button
+                type="button"
+                id="pillStableBtn"
+                class="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] text-white/80 cursor-pointer"
+                title="Klik untuk melihat detail metrik Stabilitas"
+              >
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amberx-400"></i>
+                <span>Stable</span>
+                <span id="heroStableVal" class="font-semibold text-white">1,21%</span>
+              </button>
+              <button
+                type="button"
+                id="pillGrowingBtn"
+                class="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] text-white/80 cursor-pointer"
+                title="Klik untuk melihat detail metrik Pertumbuhan"
+              >
+                <i data-lucide="sun" class="w-3.5 h-3.5 text-indigo-300"></i>
+                <span>Growing</span>
+                <span id="heroGrowingVal" class="font-semibold text-white">5,30%</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: 3 Frosted Circular Icon Buttons + User Avatar -->
+          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 pt-0.5">
+            <!-- Mobile Hamburger -->
+            <button
+              type="button"
+              id="mobileMenuBtn"
+              class="md:hidden glass-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-white"
+              aria-label="Buka Menu"
+            >
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Quick Settings Icon -->
+            <div class="has-tooltip hidden sm:block">
+              <button
+                type="button"
+                id="topSettingsBtn"
+                class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer"
+                aria-label="Pengaturan"
+              >
+                <i data-lucide="settings" class="w-[18px] h-[18px]"></i>
+              </button>
+              <div class="tooltip-box absolute right-0 top-12 bg-gray-900 text-white text-[11px] px-2.5 py-1 rounded-lg whitespace-nowrap shadow-lg z-50">
+                Pengaturan Workspace
+              </div>
+            </div>
+
+            <!-- Reports / Docs Icon -->
+            <div class="has-tooltip hidden sm:block">
+              <button
+                type="button"
+                id="topReportsBtn"
+                class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white cursor-pointer"
+                aria-label="Laporan"
+              >
+                <i data-lucide="book-open" class="w-[18px] h-[18px]"></i>
+              </button>
+              <div class="tooltip-box absolute right-0 top-12 bg-gray-900 text-white text-[11px] px-2.5 py-1 rounded-lg whitespace-nowrap shadow-lg z-50">
+                Ringkasan Laporan
+              </div>
+            </div>
+
+            <!-- Notifications Bell + Dropdown -->
+            <div class="relative" id="notifWrapper">
+              <button
+                type="button"
+                id="notifBtn"
+                class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center text-white relative cursor-pointer"
+                aria-label="Notifikasi"
+              >
+                <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+                <span id="notifDot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-amberx-400 ring-2 ring-[#1E1B4B]"></span>
+              </button>
+
+              <!-- Notification Panel -->
+              <div id="notifDropdown" class="hidden absolute right-0 mt-2.5 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden modal-pop">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-sm text-gray-900">Notifikasi</span>
+                    <span id="notifCountBadge" class="text-[11px] font-semibold bg-brand-50 text-brand-600 px-2 py-0.5 rounded-full">3 baru</span>
+                  </div>
+                  <button type="button" id="markAllReadBtn" class="text-xs font-medium text-brand-600 hover:text-brand-700 cursor-pointer">
+                    Tandai semua dibaca
+                  </button>
+                </div>
+                <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-gray-50"></div>
+              </div>
+            </div>
+
+            <!-- User Profile Avatar + Dropdown -->
+            <div class="relative" id="profileWrapper">
+              <button
+                type="button"
+                id="profileBtn"
+                class="relative w-10 h-10 rounded-full ring-2 ring-white/40 hover:ring-white/80 transition cursor-pointer overflow-visible"
+                aria-label="Profil Pengguna"
+              >
+                <img
+                  src="/images/avatar.jpg"
+                  alt="Elena Vance"
+                  class="w-10 h-10 rounded-full object-cover"
+                  onerror="this.src=window.FALLBACK_AVATAR"
+                />
+                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-[#1E1B4B]"></span>
+              </button>
+
+              <!-- Profile Dropdown -->
+              <div id="profileDropdown" class="hidden absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 py-2 modal-pop">
+                <div class="px-4 py-2.5 border-b border-gray-100">
+                  <p class="text-sm font-semibold text-gray-900">Elena Vance</p>
+                  <p class="text-xs text-gray-500">VP of Growth · Heroes</p>
+                </div>
+                <button type="button" data-profile-nav="settings" class="w-full text-left px-4 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2.5 cursor-pointer">
+                  <i data-lucide="user-cog" class="w-4 h-4"></i> Pengaturan Akun
+                </button>
+                <button type="button" data-profile-nav="billing" class="w-full text-left px-4 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2.5 cursor-pointer">
+                  <i data-lucide="credit-card" class="w-4 h-4"></i> Tagihan & Paket
+                </button>
+                <button type="button" id="profileExportBtn" class="w-full text-left px-4 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2.5 cursor-pointer">
+                  <i data-lucide="download" class="w-4 h-4"></i> Ekspor Produk (CSV)
+                </button>
+                <div class="my-1 border-t border-gray-100"></div>
+                <button type="button" id="profileResetBtn" class="w-full text-left px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 cursor-pointer">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data Default
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Hero Bar: Flush Navigation Tabs (Left) + Period / Filter / Search Pills (Right) -->
+        <div class="flex flex-wrap items-end justify-between gap-3 pt-1">
+          <!-- Desktop Tabs -->
+          <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi Utama" id="desktopNavTabs">
+            <button type="button" data-tab="overview" class="hero-tab active px-4 py-2.5 text-[13px] cursor-pointer">Overview</button>
+            <button type="button" data-tab="analytics" class="hero-tab px-4 py-2.5 text-[13px] cursor-pointer">Analytics</button>
+            <button type="button" data-tab="customers" class="hero-tab px-4 py-2.5 text-[13px] cursor-pointer">Customers</button>
+            <button type="button" data-tab="billing" class="hero-tab px-4 py-2.5 text-[13px] cursor-pointer">Billing</button>
+            <button type="button" data-tab="reports" class="hero-tab px-4 py-2.5 text-[13px] cursor-pointer">Reports</button>
+            <button type="button" data-tab="settings" class="hero-tab px-4 py-2.5 text-[13px] cursor-pointer">Settings</button>
+          </nav>
+
+          <!-- Mobile Active Tab Pill -->
+          <div class="md:hidden pb-2.5">
+            <span id="mobileActiveTabLabel" class="inline-flex items-center gap-1.5 bg-[#F5F6FA] text-gray-900 font-semibold text-xs px-3.5 py-1.5 rounded-full">
+              Overview
+            </span>
+          </div>
+
+          <!-- Right Floating Controls (Season, All, Search) -->
+          <div class="flex flex-wrap items-center gap-2 pb-2.5">
+            <!-- Season / Period Dropdown -->
+            <div class="relative" id="seasonDropdownWrap">
+              <button
+                type="button"
+                id="seasonBtn"
+                class="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium text-white cursor-pointer"
+              >
+                <span id="seasonLabel">2026 Season</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+              </button>
+              <div id="seasonMenu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 z-50 modal-pop">
+                <button type="button" data-season="2026 Season" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">2026 Season</button>
+                <button type="button" data-season="2025 Season" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">2025 Season</button>
+                <button type="button" data-season="Q4 2026" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">Q4 2026</button>
+                <button type="button" data-season="Last 30 Days" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">Last 30 Days</button>
+                <button type="button" data-season="Last 7 Days" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">Last 7 Days</button>
+              </div>
+            </div>
+
+            <!-- Channel / All Filter Dropdown -->
+            <div class="relative" id="channelDropdownWrap">
+              <button
+                type="button"
+                id="channelBtn"
+                class="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium text-white cursor-pointer"
+              >
+                <span id="channelLabel">All</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+              </button>
+              <div id="channelMenu" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 z-50 modal-pop">
+                <button type="button" data-channel="All" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">All Platforms</button>
+                <button type="button" data-channel="TikTok Shop" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">TikTok Shop</button>
+                <button type="button" data-channel="Shopify" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">Shopify</button>
+                <button type="button" data-channel="Amazon" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">Amazon</button>
+                <button type="button" data-channel="Direct Web" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 cursor-pointer">Direct Web</button>
+              </div>
+            </div>
+
+            <!-- Solid White Search Pill (1:1 Match) -->
+            <div class="relative flex items-center bg-white rounded-full px-3.5 py-1.5 shadow-sm border border-white/80 focus-within:ring-2 focus-within:ring-brand-400 transition">
+              <input
+                type="text"
+                id="globalSearchInput"
+                placeholder="Search"
+                class="w-24 sm:w-32 focus:w-44 transition-all duration-200 bg-transparent text-[12px] font-medium text-gray-900 placeholder:text-gray-700 focus:outline-none"
+                aria-label="Pencarian Global"
+              />
+              <button type="button" id="clearGlobalSearchBtn" class="hidden text-gray-400 hover:text-gray-700 mr-1 cursor-pointer" aria-label="Hapus pencarian">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+              <i data-lucide="search" class="w-3.5 h-3.5 text-gray-800 shrink-0"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+    <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 bg-black/45 backdrop-blur-xs z-50">
+      <div class="w-72 max-w-[82vw] h-full bg-white shadow-2xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-violetx-500 flex items-center justify-center text-white font-bold">H</div>
+              <span class="font-bold italic text-lg text-gray-900">Heroes</span>
+            </div>
+            <button type="button" id="closeMobileDrawerBtn" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <nav class="mt-4 flex flex-col gap-1" id="mobileNavList">
+            <button type="button" data-tab="overview" class="mobile-nav-item text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+            </button>
+            <button type="button" data-tab="analytics" class="mobile-nav-item text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+              <i data-lucide="chart-column" class="w-4 h-4"></i> Analytics
+            </button>
+            <button type="button" data-tab="customers" class="mobile-nav-item text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+              <i data-lucide="users" class="w-4 h-4"></i> Customers
+            </button>
+            <button type="button" data-tab="billing" class="mobile-nav-item text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+              <i data-lucide="receipt" class="w-4 h-4"></i> Billing
+            </button>
+            <button type="button" data-tab="reports" class="mobile-nav-item text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+              <i data-lucide="file-text" class="w-4 h-4"></i> Reports
+            </button>
+            <button type="button" data-tab="settings" class="mobile-nav-item text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-3">
+              <i data-lucide="settings" class="w-4 h-4"></i> Settings
+            </button>
+          </nav>
+        </div>
+        <div class="pt-4 border-t border-gray-100 text-xs text-gray-400">
+          © 2026 Heroes Inc. All rights reserved.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN SCROLLABLE VIEWPORT ==================== -->
+    <main id="mainContent" class="flex-1 p-4 sm:p-6 overflow-y-auto">
+      <!-- Dynamic Tab Content Injected Here -->
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="px-6 py-3.5 border-t border-gray-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400 sm:rounded-b-[24px] bg-[#F5F6FA]">
+      <span>© 2026 <strong class="text-gray-600 font-semibold">Heroes</strong> Commerce Cloud · Real-Time Sync Active</span>
+      <div class="flex items-center gap-3">
+        <span id="lastSyncedLabel">Disimpan otomatis di browser</span>
+        <button type="button" id="footerResetBtn" class="text-brand-600 hover:underline font-medium cursor-pointer">Reset Default</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== GLOBAL CRUD MODAL ==================== -->
+  <div id="crudModalBackdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden modal-pop" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div>
+          <h3 id="crudModalTitle" class="text-base font-semibold text-gray-900">Tambah Data</h3>
+          <p id="crudModalSubtitle" class="text-xs text-gray-500 mt-0.5">Lengkapi formulir di bawah ini</p>
+        </div>
+        <button type="button" id="closeCrudModalBtn" class="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer" aria-label="Tutup Modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="crudModalForm" class="p-6 overflow-y-auto space-y-4" novalidate>
+        <div id="crudModalFields" class="space-y-4"></div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-gray-100">
+          <button type="button" id="cancelCrudModalBtn" class="px-4 py-2 rounded-full text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" id="saveCrudModalBtn" class="px-5 py-2 rounded-full text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition cursor-pointer">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DETAIL SLIDE-OVER DRAWER ==================== -->
+  <div id="detailDrawerBackdrop" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 flex justify-end">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col drawer-slide" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div>
+          <span id="detailDrawerBadge" class="inline-block text-[10px] uppercase tracking-wider font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full mb-1">Detail Item</span>
+          <h3 id="detailDrawerTitle" class="text-base font-semibold text-gray-900">Rincian</h3>
+        </div>
+        <button type="button" id="closeDetailDrawerBtn" class="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer" aria-label="Tutup Detail">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detailDrawerBody" class="p-6 overflow-y-auto flex-1 space-y-5"></div>
+      <div id="detailDrawerFooter" class="px-6 py-4 border-t border-gray-100 flex items-center justify-end gap-2.5 bg-gray-50/70"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM DELETE MODAL ==================== -->
+  <div id="confirmModalBackdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 modal-pop" role="dialog" aria-modal="true">
+      <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+        <i data-lucide="triangle-alert" class="w-5 h-5"></i>
+      </div>
+      <h3 id="confirmModalTitle" class="text-base font-semibold text-gray-900">Konfirmasi Hapus</h3>
+      <p id="confirmModalDesc" class="text-xs text-gray-500 mt-1.5 leading-relaxed">
+        Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin melanjutkan?
+      </p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button type="button" id="cancelConfirmBtn" class="px-4 py-2 rounded-full text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 cursor-pointer">
+          Batal
+        </button>
+        <button type="button" id="proceedConfirmBtn" class="px-4 py-2 rounded-full text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+</body>
+</html>
