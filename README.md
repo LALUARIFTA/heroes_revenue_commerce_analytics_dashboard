@@ -1,6 +1,6 @@
 # Heroes — Revenue & Commerce Analytics Dashboard
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template dashboard e-commerce responsif untuk memantau pendapatan, penjualan, pelanggan, dan tagihan. Dibangun dengan JavaScript, Vite, Tailwind CSS, Chart.js, dan Lucide. Demo tidak memerlukan akun, API key, atau backend.
 
